@@ -1,0 +1,12 @@
+[
+  "Which supplier carries the largest review balance?|vendor|sum(exposure)|Prioritise document checks|Large purchasing volume",
+  "Which category has most exceptions?|category|sum(exceptions)|Audit master data|High transaction count",
+  "Where are open balances concentrated?|age|sum(outstanding)|Review due dates|Long payment cycles",
+  "Which warehouse shows most quantity differences?|warehouse|sum(qty_gap)|Confirm delivery cutoffs|Partial receipts",
+  "Which item has the most rate exceptions?|item|sum(case when status='Price' then 1 else 0 end)|Verify contracts|Stale rates",
+  "Which issue contributes most exposure?|status|sum(exposure)|Route for investigation|Missing evidence",
+  "When did billing peak?|substr(date,1,7)|sum(invoice)|Plan payment capacity|Order timing",
+  "Which supplier has the biggest overdue balance?|vendor|sum(case when days>0 then outstanding else 0 end)|Reconcile statements|Late approvals",
+  "Which category holds most duplicates?|category|sum(case when status='Duplicate' then 1 else 0 end)|Check posting controls|Resubmissions",
+  "Which month matched best?|substr(date,1,7)|avg(1.0*matched)|Compare receiving practices|Different mix"
+]

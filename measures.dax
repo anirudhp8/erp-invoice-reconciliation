@@ -1,0 +1,39 @@
+Total invoice = SUM(FactInvoice[invoice])
+
+Total exposure = SUM(FactInvoice[exposure])
+
+Total purchase = SUM(FactInvoice[purchase])
+
+Total outstanding = SUM(FactInvoice[outstanding])
+
+Total exceptions = SUM(FactInvoice[exceptions])
+
+Total matched = SUM(FactInvoice[matched])
+
+Posted units = CALCULATE(SUM(FactInvoice[billed]), NOT (FactInvoice[status] IN {"Invalid","Cancelled","Reimport"}))
+
+Total qty_gap = SUM(FactInvoice[qty_gap])
+
+Mean rate_gap = AVERAGE(FactInvoice[rate_gap])
+
+Mean days = AVERAGE(FactInvoice[days])
+
+Distinct id = DISTINCTCOUNT(FactInvoice[id])
+
+Distinct vendor = DISTINCTCOUNT(FactInvoice[vendor])
+
+Distinct item = DISTINCTCOUNTNOBLANK(FactInvoice[item])
+
+Import count = COUNTROWS(FactInvoice)
+
+Match rate = DIVIDE([Total matched],[Import count])
+
+Duplicates = CALCULATE([Import count],FactInvoice[status]="Duplicate")
+
+Overdue = CALCULATE([Total outstanding],FactInvoice[days]>0)
+
+Exposure share = DIVIDE([Total exposure],[Total invoice])
+
+Unmatched = [Import count]-[Total matched]
+
+Exposure prior month = CALCULATE([Total exposure],DATEADD(DimDate[date],-1,MONTH))

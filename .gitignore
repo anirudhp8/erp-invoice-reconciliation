@@ -1,0 +1,15 @@
+.venv/
+output/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+*.log
+*.db
+*.xlsx
+*.tmp
+*.pbix
+.pbi/
+private-preparation/
+*.jsonl

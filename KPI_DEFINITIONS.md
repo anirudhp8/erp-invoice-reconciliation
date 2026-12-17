@@ -1,0 +1,7 @@
+# Reading the measures
+
+Invoice ID identifies a source posting. The business key combines supplier, normalized invoice number and order line. Repeated IDs take precedence over business duplicates. The simulator orders postings in matching sequence. Credits are separate negative postings. Reimports, invalid rows and cancellations have zero recognized invoice amount.
+
+Group receipts by line before merging. Match accepted positive quantities cumulatively against the smaller of ordered and received units. Compare cumulative excess with units tolerance and absolute rate gap with paise tolerance. Only the excess attributable to this row enters exposure. Value those units at billed price and apply positive price variance only to remaining units. A duplicate or absent order or receipt contributes its full pre-tax amount once. Exposure is a review estimate. Missing evidence alone cannot prove loss.
+
+Price, rate, rate_gap, GST and amount are paise. Invoice, purchase, outstanding and exposure are INR. Illustrative GST is 18% rounded to paise. Purchase value belongs to the first import for each line. Match rate divides matched rows by all imports. Exception counts omit credits and cancellations. Age is days from due date at the configured cut-off. Filter Open to review payment ageing. Compare supplier exception shares alongside volumes.

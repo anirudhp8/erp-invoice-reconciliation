@@ -1,0 +1,1 @@
+FactInvoice represents one incoming invoice line including reimports. Orders has one row per line. Receipts has one per receipt. These two source tables are for drill-through by line, never join both directly to invoice detail. DimSupplier has one row per supplier and DimDate one per day.
